@@ -1,3 +1,7 @@
 /build/
 /sdkconfig
 /sdkconfig.old
+
+/.models/
+/.venv/
+/__pycache__/

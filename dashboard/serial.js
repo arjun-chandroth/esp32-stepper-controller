@@ -11,6 +11,7 @@ let connection;
 function setReady(ready) {
   run.disabled = !ready;
   stop.disabled = !ready;
+  document.dispatchEvent(new Event("stepper-ready"));
 }
 
 function showState(target, actual) {
