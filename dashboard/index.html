@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepper control</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="serial.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Stepper control</h1>
+        <p>ESP32 · USB serial · 115200 baud</p>
+      </div>
+      <button id="connect" type="button">Connect USB</button>
+    </header>
+    <section class="readout" aria-label="Controller status">
+      <p id="status" role="status">Disconnected</p>
+      <p><strong id="rate">—</strong> <span>pulses/s output</span></p>
+      <p id="target">Connect the ESP32 to read its status.</p>
+    </section>
+    <form id="controls">
+      <label for="speed">Speed <output id="speed-value" for="speed">100</output> pulses/s</label>
+      <input id="speed" type="range" min="50" max="2000" value="100">
+      <div class="limits"><span>50</span><span>2,000</span></div>
+      <label for="direction">Direction</label>
+      <select id="direction">
+        <option value="1">Clockwise</option>
+        <option value="-1">Counterclockwise</option>
+      </select>
+      <div class="actions">
+        <button id="run" type="submit" disabled>Apply &amp; run</button>
+        <button id="stop" type="button" disabled>Stop motor</button>
+      </div>
+      <p class="hint">Set the speed and direction, then select Apply &amp; run.</p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESP32: Flash firmware",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "-c",
+        "source \"$1\" && idf.py -p \"$2\" -b 115200 flash",
+        "esp32-flash",
+        "${env:HOME}/esp/esp-idf/export.sh",
+        "${input:esp32Port}"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "esp32Port",
+      "type": "promptString",
+      "description": "ESP32 serial port",
+      "default": "/dev/ttyUSB0"
+    }
+  ]
+}
