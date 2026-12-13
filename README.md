@@ -1,6 +1,16 @@
-# ESP32 USB stepper controller with voice
+# ESP32 stepper controller · USB and voice control
 
-A local dashboard controls a bipolar NEMA 17 through an A4988. Desktop Chrome or Edge sends commands over USB to the original ESP32's UART0. The ESP32 generates STEP pulses in hardware with LEDC and reports the configured pulse rate. Motor speed and position are open-loop.
+Set the speed and direction of a NEMA 17 stepper motor from a browser, or speak a command to a local speech recogniser. The ESP32 generates the step pulses in hardware using LEDC and drives the motor through an A4988.
+
+[Wiring](#check-your-existing-wiring) · [Setup](#flash-and-launch) · [Voice commands](#voice-commands) · [Troubleshooting](#troubleshooting) · [UART protocol](#uart-protocol)
+
+## From browser to motor
+
+| Stage | What happens |
+| --- | --- |
+| Input | Use the [dashboard](dashboard/index.html) in desktop Chrome or Edge. The [voice interface](dashboard/voice.mjs) provides an optional second input. |
+| Transport | The [serial client](dashboard/serial.js) sends commands over USB to UART0 at 115200 baud. |
+| Output | The ESP32 reports the configured pulse rate. The motor runs open-loop, so the display cannot confirm shaft speed or position. |
 
 ## Check your existing wiring
 
