@@ -106,3 +106,7 @@ Run the parser checks with `node --test tests/voice-command.test.mjs`.
 | `PING` | Refresh the connection timeout and request status |
 
 A valid command returns `STATE <signed-target> <signed-output>`. Invalid commands return an error and leave the requested motion state unchanged. A serial client must keep sending PING or another valid command while running.
+
+---
+
+[Arjun Chandroth’s portfolio](https://arjun-chandroth.github.io/portfolio/) · [More engineering projects](https://arjun-chandroth.github.io/portfolio/#projects) · [Contact](https://arjun-chandroth.github.io/portfolio/#contact)
